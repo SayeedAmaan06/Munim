@@ -1,0 +1,86 @@
+{
+  "chksum": "0000000000000000000000000000000000000000000000000000000000000000",
+  "data": {
+    "gstin": "29ZZSMP0001A1Z7",
+    "rtnprd": "102025",
+    "version": "1.0",
+    "gendt": "14-11-2025",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "29ZZSUP0002B1ZO",
+          "trdnm": "Sample Supplier One",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "SS1/2025/001",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 10500,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 10000,
+              "igst": 0,
+              "cgst": 250,
+              "sgst": 250,
+              "cess": 0
+            }
+          ]
+        }
+      ]
+    },
+    "docRejdata": {
+      "b2b": [
+        {
+          "ctin": "29ZZSUP0002B1ZO",
+          "trdnm": "Sample Supplier One",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "SS1/2025/002",
+              "typ": "R",
+              "dt": "08-10-2025",
+              "val": 2100,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 2000,
+              "igst": 0,
+              "cgst": 50,
+              "sgst": 50,
+              "cess": 0
+            }
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "29ZZSUP0002B1ZO",
+          "trdnm": "Sample Supplier One",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "nt": [
+            {
+              "ntnum": "SS1-CN-002",
+              "typ": "C",
+              "suptyp": "R",
+              "dt": "21-10-2025",
+              "val": 210,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 200,
+              "igst": 0,
+              "cgst": 5,
+              "sgst": 5,
+              "cess": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

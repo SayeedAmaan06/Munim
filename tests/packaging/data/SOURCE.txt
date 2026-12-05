@@ -1,0 +1,12 @@
+server.schema.json is the MCP Registry's published server.json schema, copied unchanged.
+
+Source URL:      https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json
+Retrieved:       2026-12-01
+SHA-256:         3fba09590c99f61735d234822279f4223fab9e300c0a81e81c91ab62a4114de0
+Why this one:    the newest dated schema in the registry's
+                 docs/reference/server-json/CHANGELOG.md (github.com/modelcontextprotocol/registry,
+                 main at e7178ca54d8fede85cb68685ec89b4f59d10e189, 2026-11-30). The "Draft"
+                 section there is unreleased.
+
+To update: download the newer dated schema, replace the file, change the SHA-256 above and the
+"$schema" URL in server.json, and run tests/packaging/test_server_json.py.

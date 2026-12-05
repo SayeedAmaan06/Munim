@@ -1,0 +1,104 @@
+name: eval-gate
+
+# The Kasauti gate on pull requests. Kasauti is the owner's eval tool
+# (github.com/SayeedAmaan06/kasauti); the suite lives in evals/ with its config at
+# evals/kasauti.yaml.
+#
+# - `suite-checks` runs on every pull request and needs no network to a model and no secret:
+#   the suite's own tests (tests/evals), `kasauti validate`, and Kasauti's audit (do-nothing
+#   targets and planted faults must fail the suite) on the committed self-test run.
+# - `model-gate` compares base and head with a real model. It runs only when the repository
+#   has the ANTHROPIC_API_KEY secret AND the pull request comes from a branch of this
+#   repository. A fork's pull request never reaches it, so a secret is never handed to fork code.
+#   GitHub withholds secrets from forks and Dependabot too; this check keeps the job from
+#   running at all there rather than failing for want of a key.
+#
+# Never change the trigger to pull_request_target: that would run fork code with secrets.
+on:
+  pull_request:
+
+# Least privilege: read the code, nothing else. Jobs repeat it explicitly.
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suite-checks:
+    name: suite self-test and audit (no model)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - name: Install with the evals group (locked)
+        run: uv sync --locked --dev --group evals
+      - name: The suite's own tests
+        run: uv run pytest tests/evals
+      - name: The suite's config, cases and checks are valid
+        run: uv run kasauti validate --config evals/kasauti.yaml
+      # The committed scripted Munim run (tests/evals/data/selftest/). evals/runs/ is git-ignored,
+      # so a real run file never exists here. A missing file fails the step.
+      - name: Audit the suite on the committed self-test run (no model call)
+        run: >-
+          uv run kasauti audit --config evals/kasauti.yaml --suite munim
+          --run tests/evals/data/selftest/munim.json
+
+  secret-check:
+    name: decide whether the model comparison may run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      run-model: ${{ steps.decide.outputs.run-model }}
+    steps:
+      - name: Same repository and the key exists
+        id: decide
+        env:
+          # Only whether the secret is set, never its value, reaches this step.
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          NOT_DEPENDABOT: ${{ github.actor != 'dependabot[bot]' && github.event.pull_request.user.login != 'dependabot[bot]' }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_KEY" = true ] && [ "$SAME_REPO" = true ] && [ "$NOT_DEPENDABOT" = true ]; then
+            echo "run-model=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run-model=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=eval-gate::model comparison skipped (key set: $HAS_KEY, same repository: $SAME_REPO)"
+          fi
+
+  model-gate:
+    name: model comparison (base vs head)
+    needs: [suite-checks, secret-check]
+    if: needs.secret-check.outputs.run-model == 'true'
+    # Kasauti's reusable workflow, pinned by full commit SHA. Kasauti has no release tag yet;
+    # this is main on 2026-12-01. Move the pin to a release commit once one exists.
+    uses: SayeedAmaan06/kasauti/.github/workflows/gate.yml@62657b292cfa34cd6dbd85319fe384eb947a4107 # main 2026-12-01
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      suite: munim
+      config: evals/kasauti.yaml
+      python-version: "3.12"
+      # Installs Munim (from this checkout) and the model client the evals group names into the
+      # target's environment, and sets MUNIM_EVAL_CONFIRMED=1, without which the eval target
+      # refuses a real model call. Runs before any step that holds the secret.
+      # Limit: Kasauti's base side runs on the head's installed packages, and the eval target
+      # imports the installed Munim, so this compares the suite's own changes (cases, agent,
+      # checks) between base and head, not two versions of the server. The arm comparison
+      # (no_tools against munim) is `uv run --group evals python -m evals.run --yes`.
+      setup-command: uv pip install . "anthropic>=0.40" && echo "MUNIM_EVAL_CONFIRMED=1" >> "$GITHUB_ENV"
+      upload-artifacts: "false"
+    # Passed by name, never `secrets: inherit`.
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

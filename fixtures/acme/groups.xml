@@ -1,0 +1,12 @@
+<ENVELOPE><HEADER><VERSION>1</VERSION><STATUS>1</STATUS></HEADER><BODY><DESC></DESC><DATA><COLLECTION>
+<GROUP NAME="Current Liabilities"><PARENT>&#4; Primary</PARENT></GROUP>
+<GROUP NAME="Current Assets"><PARENT>&#4; Primary</PARENT></GROUP>
+<GROUP NAME="Sundry Creditors"><PARENT>Current Liabilities</PARENT></GROUP>
+<GROUP NAME="Duties &amp; Taxes"><PARENT>Current Liabilities</PARENT></GROUP>
+<GROUP NAME="Bank Accounts"><PARENT>Current Assets</PARENT></GROUP>
+<GROUP NAME="Direct Expenses"><PARENT>&#4; Primary</PARENT></GROUP>
+<GROUP NAME="Indirect Expenses"><PARENT>&#4; Primary</PARENT></GROUP>
+<GROUP NAME="Contract Work"><PARENT>Direct Expenses</PARENT></GROUP>
+<GROUP NAME="Local Vendors"><PARENT>Sundry Creditors</PARENT></GROUP>
+<GROUP NAME="Purchase Accounts"><PARENT>&#4; Primary</PARENT></GROUP>
+</COLLECTION></DATA></BODY></ENVELOPE>

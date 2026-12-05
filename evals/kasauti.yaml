@@ -1,0 +1,58 @@
+# The Munim eval: 40 audit questions on the synthetic ACME books, one suite per arm.
+# Every suite shares the cases, the check and the gate; only the target function differs.
+# Run everything with `uv run --group evals python -m evals.run` (see README.md).
+#
+# fingerprint is left empty on purpose: the munim arms' behaviour depends on the server's source
+# in src/munim, which a glob here cannot reach. With no globs, Kasauti keys cached outputs by
+# the git commit and the state of this folder, plus the variables in fingerprint_env.
+# evals.run also gives each run its own cache folder unless told to resume one.
+schema_version: 1
+suites:
+  - name: no_tools
+    pack: agent
+    target: &target
+      type: python
+      function: "target:no_tools"
+      timeout_s: 900
+      retries: 0          # the anthropic SDK retries its own transient errors; a repeat here costs money
+      concurrency: 4
+    cases: cases.jsonl
+    fingerprint_env: &env [MUNIM_EVAL_CLIENT, MUNIM_EVAL_MODEL, MUNIM_EVAL_EFFORT]
+    checks: &checks
+      # Exact match of the final answer, by kind (amounts as Decimal, dates as dates, sets as sets).
+      - check: custom
+        metric: correct
+        function: "checks:score"
+    gate: &gate
+      metrics:
+        correct:
+          # The floor defines "passes the suite" for the benchmark audit: a do-nothing target,
+          # the empty server and the no-tools arm are all expected to fall under it.
+          min: 0.5
+          # Lets Kasauti's comparison state the smallest difference 40 paired cases can detect.
+          max_drop: 0.05
+      # Cases that need the private TDS engine are reported by the check as "not run" (a check
+      # error) when the engine is absent: 5 of 40 cases, 12.5%. evals.run fails on any other error.
+      max_error_rate: 0.15
+      seed: 0
+  - name: munim
+    pack: agent
+    target: {<<: *target, function: "target:munim"}
+    cases: cases.jsonl
+    fingerprint_env: *env
+    checks: *checks
+    gate: *gate
+  - name: munim_masked
+    pack: agent
+    target: {<<: *target, function: "target:munim_masked"}
+    cases: cases.jsonl
+    fingerprint_env: *env
+    checks: *checks
+    gate: *gate
+  - name: munim_empty
+    pack: agent
+    target: {<<: *target, function: "target:munim_empty"}
+    cases: cases.jsonl
+    fingerprint_env: *env
+    checks: *checks
+    gate: *gate

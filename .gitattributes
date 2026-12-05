@@ -1,0 +1,18 @@
+# Every text file is stored and checked out with LF endings, on every OS.
+* text=auto eol=lf
+
+# Binary files: never convert line endings or show text diffs.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.xlsx binary
+*.whl binary
+
+# Tally export fixtures are kept byte for byte as exported, so a fixture's content hash
+# (and the snapshot handle built from it) is the same on every OS.
+fixtures/**/*.xml -text

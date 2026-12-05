@@ -1,0 +1,314 @@
+{
+  "about": "SHA-256 of everything a model is told about each tool: its description (docs.doc_hash), its input and output JSON schemas, and each part of its ToolDoc. A client or a reviewer can detect any change to what a model is told. See docs/description-quality.md.",
+  "distribution": "munim-mcp",
+  "protocol_revision": "2026-07-28",
+  "schema_version": 1,
+  "tools": [
+    {
+      "description_sha256": "98c008926031b956604a5dfcbeb56d8435346f17fc494697ba13d3b062263394",
+      "input_schema_sha256": "b3b9df35726282e137eb2043c9c7cd1c828b32ca39da9895ce55acb851a5b3d7",
+      "name": "books_open",
+      "output_schema_sha256": "71c8370c2f2a09ab44c9b295d18deb16cbb074567ec9a9646c798b014ac5855a",
+      "parts": {
+        "limits": [
+          "297d6d5eb83c7b0673649dfacc47c2df4480c7730a537b350baa0616c64537e2",
+          "e448550a33efe3326ff83ea267d602c7d20c6746f48e56f6c30d6666fc7e1ce3",
+          "abf0006ec09d8e39bccf66b198040f0bee9cd4c3d14dfbe08de5f0f5709fbfab",
+          "0d3a05c3c982b622a99caf7ff14e05114dae265826899cf96b58174a146d4d37"
+        ],
+        "params": {
+          "company": "330a3c8beb297d1a4564424282f511966c5f8bf43d7683ef259acdcee32fd805",
+          "financial_year": "022fc175b5d661f1311aca5dd92db12e7adf01849eae0d4ce746934208a97a7e",
+          "path": "f266e6191d5bc6fe122206ec950057e8a792c80ec41b6690f40e9aec57a80afa",
+          "source": "1ff001683c626e574b79293ed9a74006625a08edfbae1d1692210ce2ca8a5b74"
+        },
+        "purpose": "3640e3e07ff66d0570a37e7aede3307ab6d2ccf0469623360c834bb82a3cc4a3",
+        "use_when": "692a2dfd7aef00e8f19931687114d5d755f3f1aaa1bfde6a0b30914ae50a8417"
+      },
+      "tier": "read",
+      "title": "Open books"
+    },
+    {
+      "description_sha256": "f26622412d6a3fb5ad1c771c0ce04c9f46eee38ac2e53019aa1c039ecdedbb32",
+      "input_schema_sha256": "90068b7a82b84be620ee7014db0de596111b6641842e943e07dd1c82842e037e",
+      "name": "ledger_search",
+      "output_schema_sha256": "a90a59edf1b88fdcd4c1071134335435e7f2b18ef1c5e42bc37b1ed51083e402",
+      "parts": {
+        "limits": [
+          "aeb8d9411ad2b5215a6c0e50a7a3936556dddc54cfe7d516d34da1e7e5d08dd0",
+          "329eb46c44a20b3c129ab0dbf7defe0599a71114922faadc5bd2d62c69a97a3c",
+          "b35a1f680346e360f000b4eab0ea3be9f7d66bc49548aa8549e9a5aeb75f5173"
+        ],
+        "params": {
+          "cursor": "7cede186b443b879a05ddc8f8fe690a4fc69fee367796e984a21e6785dc4da3e",
+          "format": "133164b680f6ce48a2d9b3c7e5bc5649d4d65e499463685e923f28717a422527",
+          "group": "2444b477cd9db16fa203c0281a70e9965cab42f3ed6526acbbcfedac59ea625e",
+          "handle": "2266ac4de9b0c4f53bbe7147000e7635e569bf07d156ef3eeb38db58ffcf5cf5",
+          "limit": "bcfb25c69905158fe8305901536d21f53e9c2b0c0e434207de4433b7708d89c5",
+          "query": "cd4af33d767ddafd0c07bc5d0bbe89a36874a845d172b17fe96f7dbdd9039421"
+        },
+        "purpose": "0286350e778ae5a195fd9841ef128577c2696f404fa0d316881a5da07a099f62",
+        "use_when": "127b07c8ae0d362e6cda8bd9a4af4797adcd59b141c9e25e35d3ef0318c29cad"
+      },
+      "tier": "read",
+      "title": "Search ledgers"
+    },
+    {
+      "description_sha256": "7a8fe66f040b64a90e01a10233bed4ab6f644d9a5d74ed3e4d8849d8cbff9761",
+      "input_schema_sha256": "b06e05fd376efae73acd21931c69148d9f950c20e71a60c9600fc05ba2c8de1a",
+      "name": "ledger_statement",
+      "output_schema_sha256": "0f19d7473afd86675657e8b7367bf8bfb9aa6a3375279123519eca867666b952",
+      "parts": {
+        "limits": [
+          "673c996ce5af6276e6d1186c5b8e05e2801ddb61d044b056ed1f3044cd2a9d10",
+          "4549eaf492330a5d8afdf1117272aadc0db9a7d96d8f53695cbe4e1a4c22a109",
+          "fd55c5ab7e3c3608b7dea35fe80597472d595a19d4867e10d3075f568db23aae"
+        ],
+        "params": {
+          "cursor": "7cede186b443b879a05ddc8f8fe690a4fc69fee367796e984a21e6785dc4da3e",
+          "date_from": "00d917716347d81d6cef63f3d7384b6e82692c2ee22f62792c105b2a2e829ae2",
+          "date_to": "3c6545a868e51af6edc1db4a19845663683cecd48029aef6bc6a084d53d32ae4",
+          "format": "a7c0bb0f29e6eea407ea7c8005946c66b48f620cb5abdfc1899c0d41ec55c468",
+          "handle": "2266ac4de9b0c4f53bbe7147000e7635e569bf07d156ef3eeb38db58ffcf5cf5",
+          "ledger": "383322b07cf0e0923c60c2ee0bdf80025d50b2d80d590cecaf6a34ff0ff86b8d",
+          "limit": "bcfb25c69905158fe8305901536d21f53e9c2b0c0e434207de4433b7708d89c5"
+        },
+        "purpose": "115e662c5da055c733fd5a03a23e686065e2a1af61e550050d11cf9a7a80d4d7",
+        "use_when": "fa1abcb0493919c02a4a1d06e467dd1befe1e4c022fdec9aa19d1871ee7ce28b"
+      },
+      "tier": "read",
+      "title": "Ledger statement"
+    },
+    {
+      "description_sha256": "c5700b3f421436f9fd19ce6a1b8e160461600e68673f01352da0087af097e4af",
+      "input_schema_sha256": "2edc429ed1c5df552685351e55ac9de7e9e6c0f6b0c918f45909bba2f0cb93b4",
+      "name": "voucher_get",
+      "output_schema_sha256": "05b1beb188bf2f084b8c093edcb51e4b7d24de9dba459ea487536869a2fbb9af",
+      "parts": {
+        "limits": [
+          "3c1f0224ed3a4c590124b9bf515cf08d63442118758b090588cd77bc21fc29f6",
+          "7c95f3f05e07835a9e96fe7c3822db00fbc127bdf758c8a823ffc6f2be77bd0c"
+        ],
+        "params": {
+          "guid": "dfb35f38251d3282d1cb2ef05a47feda97025ad9e4032a5a067da5bb6865f1eb",
+          "handle": "2266ac4de9b0c4f53bbe7147000e7635e569bf07d156ef3eeb38db58ffcf5cf5"
+        },
+        "purpose": "8be48dccd0f76c7496418ca93caf6f01fa80b15157d39399d1cfb5a6065bd394",
+        "use_when": "d5dae1fbfe1efffff56dab9d683bed9da5c35d0a88ac475f8d31dfec3470d385"
+      },
+      "tier": "read",
+      "title": "Get a voucher"
+    },
+    {
+      "description_sha256": "b8fc50acd14d48ffdd169fd1a0b351f11f1bf01f7274ab07d555e88625021387",
+      "input_schema_sha256": "953b66796e6ffb6751c3c2406ecf9903d6712cf73c2e469c2d11ba72bba0a2b4",
+      "name": "trial_balance",
+      "output_schema_sha256": "31b08254c4068b59d5c27a012da549602e61b5cc66906af0f366786a0f5ec02e",
+      "parts": {
+        "limits": [
+          "6fa8816270c789be176d3f9c066ccdbf413ced07dc46cd159333de348a5ae9b5",
+          "149903fc686df52d3dab2a0621a6f854cb6ffbbe7c4fb4b42e967bf4427243ba",
+          "4549eaf492330a5d8afdf1117272aadc0db9a7d96d8f53695cbe4e1a4c22a109"
+        ],
+        "params": {
+          "as_of": "3c6545a868e51af6edc1db4a19845663683cecd48029aef6bc6a084d53d32ae4",
+          "cursor": "7cede186b443b879a05ddc8f8fe690a4fc69fee367796e984a21e6785dc4da3e",
+          "date_from": "00d917716347d81d6cef63f3d7384b6e82692c2ee22f62792c105b2a2e829ae2",
+          "format": "7c55eb528512a921c1ac043225072120b3e89532fa13a304a1271ebada2004c3",
+          "handle": "2266ac4de9b0c4f53bbe7147000e7635e569bf07d156ef3eeb38db58ffcf5cf5",
+          "limit": "bcfb25c69905158fe8305901536d21f53e9c2b0c0e434207de4433b7708d89c5"
+        },
+        "purpose": "eafc8b77f39d358b520ad3c5a472c79ca4995fdc2ceea2c1dfc602921839b9e8",
+        "use_when": "529955a87b7ee7e26542bb9c9f18fd988db949d2681caf7d7f5ee27c078ed631"
+      },
+      "tier": "read",
+      "title": "Trial balance"
+    },
+    {
+      "description_sha256": "75c14e848edae6f71e6a60dc3e86fdd9e7f10c1c9e839809ecc1e9d2800325e1",
+      "input_schema_sha256": "fef063658ee026efc9ab0d4e19a39528fd8489f2e2398b499e316b792831fc10",
+      "name": "vendor_payments",
+      "output_schema_sha256": "15f78b465e6f6571d2ecc5ad12ed1617630a0d9d2171104762aa8d6d4425160d",
+      "parts": {
+        "limits": [
+          "128b43e49b6ed66d76f45c5f792ef0f559d9fdb1a5164614e50a758e2399d114",
+          "77d68ee9d6145100c8a37630825499994573fe5c5a09d8147fdd495620e6f8ee",
+          "77256e66baac2b805c9fc053893c39bef1ae7e7f140fa30fd55d794b799e4e63",
+          "4549eaf492330a5d8afdf1117272aadc0db9a7d96d8f53695cbe4e1a4c22a109"
+        ],
+        "params": {
+          "cursor": "7cede186b443b879a05ddc8f8fe690a4fc69fee367796e984a21e6785dc4da3e",
+          "date_from": "00d917716347d81d6cef63f3d7384b6e82692c2ee22f62792c105b2a2e829ae2",
+          "date_to": "3c6545a868e51af6edc1db4a19845663683cecd48029aef6bc6a084d53d32ae4",
+          "format": "c2c179d6170f9d01faebfb10bd24b087c9e9c4906497985f79f9d9b62bc63966",
+          "handle": "2266ac4de9b0c4f53bbe7147000e7635e569bf07d156ef3eeb38db58ffcf5cf5",
+          "limit": "bcfb25c69905158fe8305901536d21f53e9c2b0c0e434207de4433b7708d89c5"
+        },
+        "purpose": "ff3b0b117d645e89e580b2d3cb76450cf0ae49c623c98d409135b7810a00c852",
+        "use_when": "6a5e2386bea1c09bf83cc6a47cc9ec62c3744af2e248a6716e6a33c26099b743"
+      },
+      "tier": "read",
+      "title": "Vendor payments"
+    },
+    {
+      "description_sha256": "c63c48c39fbf3a7a3ac1c3aa9fc2d1b0b3ae8f705fe240933586fa27b4e7ff73",
+      "input_schema_sha256": "aa765c37198df2762ee59640e73561433a6d9ed6780438e6fa46c97406f35eca",
+      "name": "gstin_validate",
+      "output_schema_sha256": "1c8446a9605213c327215fb2cb1892f0850c6f9474d6bc783bf672bb62414bf7",
+      "parts": {
+        "limits": [
+          "da5d0b34bbdca6e1bb8b02abc5683294bc9c7d008c15fb2aa458210b7aaf7a7e",
+          "b95b4c4da076755734906f6ebf76757982fcb4bc61b03463dd710db96a399646",
+          "df9a27e13e58f26c2393fe490c216b86c8650eb467951e173a7b92cc7a602d53"
+        ],
+        "params": {
+          "gstin": "946e44d8f66abb82c6acc529bf4fc1749382d86a76be90f19c5d9ee3a6567a7c"
+        },
+        "purpose": "7181e66e93c317219320a535133a3aed108c0d2ed9707770f57c1b9b564ac06c",
+        "use_when": "a8c97a3120853dda6c7c82d1509eb000d5c2374c15f53ba29e82921d0d917c37"
+      },
+      "tier": "read",
+      "title": "Validate a GSTIN"
+    },
+    {
+      "description_sha256": "26776df82de5e1f65fdae87a83ae45eb97de5c051a40af193c3260431ebccf41",
+      "input_schema_sha256": "bc25e1905a4490b92f319c3367511fce4d0d71432550d5997fe502fd0b37cd75",
+      "name": "gstr2b_reconcile",
+      "output_schema_sha256": "a830f805b99c88ed5e668fd3c4a0f7fc24ae7437d9a235f55cc6977e96cbbead",
+      "parts": {
+        "limits": [
+          "9b20b3da75bed354b94da4154b1b7e291da2d65fe64c847ed1d5c02e08054a46",
+          "7d97f357ac2541f5b4200a534af1c1a06d8fa06cb869029b6f260abd827ceb28",
+          "bf77e6217ac9d8a1c6d3e4e618b51719100facdc22a68477971d9a07fc7e965a",
+          "00a8146bdb361bf57661b68604045fbb44f4c5fc6f7fc9292844e1e00521cef1",
+          "715a96dd2475018b65f5d06827c2d38f65e9908b5982698a0438a501d6c3b8e4",
+          "72684e9f3f72243b2fd0640cee90d832618869f97e40c23ee6278a4bcf5ee271",
+          "b0deb5c84a494d6caa5ca4ad6108143496ef5608a52ebbcb1b08b9342f0093bd"
+        ],
+        "params": {
+          "cursor": "21455386cd19525251ad5c42ab1245204e7d6186e9d219fe935965f7c5a9843b",
+          "format": "77bfea88d4deff7e032aecec70f22e13ce1aa47dd0bba0742e07f6131705b845",
+          "handle": "1f6f596d34623a486367dd759f70bc77037b3e3372f7eb68deb6b20d614ee91b",
+          "limit": "a5e8dfc060db310d578f1489e96ccb8b7846f55957c1c859e9b7b399ed329a21",
+          "period": "e6a2c8a711f20d3a528ebdf458f948a88e83e2b5d5383e7043ece4c7cd112c76"
+        },
+        "purpose": "a22d15b039864aaffbd9dfac9fee273dce6f63c3cebb3fa175c9bfad0aecd97a",
+        "use_when": "732710a6cd215d07e3beb975d2aa138e477b8f217c94214d278be9f482f6a343"
+      },
+      "tier": "read",
+      "title": "Reconcile purchases with GSTR-2B"
+    },
+    {
+      "description_sha256": "65ac245f757314e15c93a874cc45f8acda575a1b915f774fe6721067cafa064b",
+      "input_schema_sha256": "35677c23efbc17b724cdc39c5d3b22d2fa7c55224a5ee4bcfa4db2271ab03398",
+      "name": "hsn_summary",
+      "output_schema_sha256": "f64bd86672736522cfb5f053a47e890694a752e8b07de8c3b20ff13630645b43",
+      "parts": {
+        "limits": [
+          "e246a25764ce1c96186fae6177448f956a9f2ba5d2c9e3d71d2422f404713db8",
+          "d240c8a3cfcd302089434645a37a818f0892ac21febfab2e09f6a9a47094220d",
+          "4dbcb47f89b028733cfd3d6f36eb44d686341ab5fef45895c7809d97f74321cd",
+          "fdedbbc79686f35b36cdb89b80cbd35b6efb2f56c2ebe2927223fcb8f3e262de",
+          "3afed91a01afd41a1ace5f2aab8e765c0001fb4ae7e65e9b6554b57da629409a",
+          "6804abed24f42a5be90adb313c333c86928ffad38947dc3b68455b4221ff1483",
+          "d3a180adaf5d2e3f1c65427eb396a413d163502cc6e0560ab0f749cf1b79f1e5"
+        ],
+        "params": {
+          "cursor": "21455386cd19525251ad5c42ab1245204e7d6186e9d219fe935965f7c5a9843b",
+          "format": "9bf139d1cccb55a797a7a92fbe7e6339b26a605f7c15630e50e145d2a3ec7d0b",
+          "handle": "1f6f596d34623a486367dd759f70bc77037b3e3372f7eb68deb6b20d614ee91b",
+          "limit": "a5e8dfc060db310d578f1489e96ccb8b7846f55957c1c859e9b7b399ed329a21",
+          "period": "e6a2c8a711f20d3a528ebdf458f948a88e83e2b5d5383e7043ece4c7cd112c76",
+          "side": "729ef61cc809b9b2615d09ca966898cde0d4f2f83779a2a0fbeade289f39cd45"
+        },
+        "purpose": "971c26984f02080a019547a983098694a348cc4c5e664b787bdf87dec24ac6db",
+        "use_when": "1526cea55a65a133f06ad71fc19df5d7a87aacf879ec9bdf381681f12e828311"
+      },
+      "tier": "read",
+      "title": "HSN summary"
+    },
+    {
+      "description_sha256": "6a556311093969b3ff4f2be5dd5113725eb527dd194a028acd7bd245f2c414cb",
+      "input_schema_sha256": "a7f1a7952152c755ed3d4cfd109ca20171b609cc9a60d82030754751f0c535cf",
+      "name": "tds_exceptions",
+      "output_schema_sha256": "6289858d0fdada94729513e847d987f5748bb98daa5bad7394fb96a56593a1dd",
+      "parts": {
+        "limits": [
+          "a6d8a62f43a6edd3f5f2d927c5bf7acd1ca6b7bc576ed067a39531f1688f2e6e",
+          "16eb5a90d130297d9decb98c185c4820fdfaf54cf04f10f073be9684ba970b0f",
+          "23c0e94c879e84e2c1141d0ee631638cb2cd217e23d109a27e7a9da5ca34ebe8",
+          "cd792606fecc9d74dc4e1d0619ebf23f054c8d46b19e989d02d68b846d9ae64c",
+          "b42d13d886ae814f81ac6491f2ce7d0519ca95621fa26402534df639e4850e17"
+        ],
+        "params": {
+          "as_of": "6efa3da5905cb31d64c81ee7240e0d191197c7d99a396c6d3550c66664cf834f",
+          "cursor": "2d01a07b8f472d74cfc651c774ea93d9aa1f47e3d760ebdcd5c4d3f391508ee7",
+          "format": "e324ed7f832e4b7b984bbb21cc88545a7c129f9923e8f63487967e57885aa6ab",
+          "handle": "6a6d7d13f4430967c43c55d7421d29ac909d2ab85dc4b022903c82196ebae3ba",
+          "limit": "d0012284521db25af63ff21350d704dc06372b4a1c61afa68fc851633dd3e431"
+        },
+        "purpose": "dbd64610eac7066ba0572d396f8a4f0fc59d77ecb177b45f9edef844d6087996",
+        "use_when": "b3331a6eb1d889a63780834b6c923606eb103ad574b39b71a79b1f638761cc05"
+      },
+      "tier": "read",
+      "title": "TDS exceptions"
+    },
+    {
+      "description_sha256": "8a2451a773c3d49e67def8d9f2876f0053e6356d3ec4c338682866ca70f05b7b",
+      "input_schema_sha256": "a7f1a7952152c755ed3d4cfd109ca20171b609cc9a60d82030754751f0c535cf",
+      "name": "tds_disallowance",
+      "output_schema_sha256": "72d3528ee0121e302617642218960bea3aebccff56320fe23fe7a265b65ddcce",
+      "parts": {
+        "limits": [
+          "a6d8a62f43a6edd3f5f2d927c5bf7acd1ca6b7bc576ed067a39531f1688f2e6e",
+          "16eb5a90d130297d9decb98c185c4820fdfaf54cf04f10f073be9684ba970b0f",
+          "23c0e94c879e84e2c1141d0ee631638cb2cd217e23d109a27e7a9da5ca34ebe8",
+          "cd792606fecc9d74dc4e1d0619ebf23f054c8d46b19e989d02d68b846d9ae64c",
+          "b42d13d886ae814f81ac6491f2ce7d0519ca95621fa26402534df639e4850e17"
+        ],
+        "params": {
+          "as_of": "6efa3da5905cb31d64c81ee7240e0d191197c7d99a396c6d3550c66664cf834f",
+          "cursor": "2d01a07b8f472d74cfc651c774ea93d9aa1f47e3d760ebdcd5c4d3f391508ee7",
+          "format": "e324ed7f832e4b7b984bbb21cc88545a7c129f9923e8f63487967e57885aa6ab",
+          "handle": "6a6d7d13f4430967c43c55d7421d29ac909d2ab85dc4b022903c82196ebae3ba",
+          "limit": "d0012284521db25af63ff21350d704dc06372b4a1c61afa68fc851633dd3e431"
+        },
+        "purpose": "85b6012ed4610cbea53c2082e155935199ad555b03917e175e819a8fbe0adc60",
+        "use_when": "0eeead01e08dfe52d6d8228a218156738a013c41eb06f2377416dcf13c5ab885"
+      },
+      "tier": "read",
+      "title": "TDS disallowance"
+    },
+    {
+      "description_sha256": "a06fbbb130f80e391b5b246f215f7d02e22b43e3324e4a786af03e74ca5d4ed3",
+      "input_schema_sha256": "2f3c77e22856c3d8c9cf9873bbfb882f94f5ed84227c52fbed6f715ba07b20bc",
+      "name": "propose_review_note",
+      "output_schema_sha256": "b37c17481b7e6fa745443b0468f421706133ef2426a697347ab8eef122ac6da9",
+      "parts": {
+        "limits": [
+          "2bfc62251ff26236428829ce4292ffdefa06d0105427ec845915704d547517e1",
+          "0e037b34bd4b5f5d192e85b872b5a62902e1dde41b23ad53dca3c812417620a3",
+          "d84bf350f7e5aa4c154b1c5dba1f4242e58d29b6fb84c94544b8887a8a0f666a",
+          "2aca1c71633c00e47d8720609bb844f752e8d37c01a560168a81299614cf5eba",
+          "82e78d9640e1bd89fec80393d92d80c3d7c65d1e6c9f19f6d75a8bef3bd7a087"
+        ],
+        "params": {
+          "action": "e459b975fc6b76ffe90deabd9fdf8087808b5545131580ef7fe204c29a5b403b",
+          "evidence": "4d06ec8a3a7d0e0fed4942e40a6ab33ba6cbcd0d8ae69d378371dfb4122eb4df",
+          "financial_year": "0476caf17e1cf8a420e54e52bdfee0d30ede559daaec4ff0680bb7ce3c48ca3d",
+          "handle": "6a6d7d13f4430967c43c55d7421d29ac909d2ab85dc4b022903c82196ebae3ba",
+          "kind": "0b44e7f5ec16fcc9731592f2139eb6461aa2398dde8a58d2fe4a6e457c30be8f",
+          "note": "5c4137db781d546ff0cbfeeade0b08c9821b3502ea976b83a202801ba40e9460",
+          "party": "10ea108f02a4a02b05ded57f031951e7df5eacec9a33b63587688b1dd5567e18",
+          "rule_id": "888384c0c4a660b7471f670b192a48e38318e5297ba4cfbef35644463acfc6c4",
+          "source_tool": "1406e91344866a15b2768fac3757125b7a46907152b055dd46b4f40866ad855c"
+        },
+        "purpose": "e21ae7800081b8899b49ad2b30d57fbee84b96d7f280fa4e6c538910f8153786",
+        "use_when": "f97d1454170bc7743e37a825f23641d87af99a690ad2159693364e7df551c1f0"
+      },
+      "tier": "propose",
+      "title": "Propose a review note"
+    }
+  ],
+  "version": "0.1.0"
+}

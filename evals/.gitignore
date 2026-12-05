@@ -1,0 +1,4 @@
+# Raw run files hold model replies and the prompts sent; only summaries in results/ are committed.
+runs/
+# Kasauti's default output cache, when kasauti is run directly on this folder.
+.kasauti/

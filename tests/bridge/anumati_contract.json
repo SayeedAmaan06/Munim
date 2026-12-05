@@ -1,0 +1,28 @@
+{
+  "source": {
+    "file": "Governed agent runtime build plan (1).md",
+    "section": "Architecture > Contracts, frozen before any agent starts (src/anumati/models.py)",
+    "copied": "2026-12-01"
+  },
+  "literals": {
+    "Tier": ["read", "propose", "write_reversible", "write_irreversible"],
+    "Egress": ["none", "internal", "external"]
+  },
+  "models": {
+    "ToolSpec": [
+      ["name", "str", null],
+      ["tier", "Tier", null],
+      ["egress", "Egress", "none"],
+      ["input_schema", "dict[str, Any]", null],
+      ["description", "str", null],
+      ["description_hash", "str", null]
+    ],
+    "Op": [
+      ["tool", "str", null],
+      ["args", "dict[str, Any]", null],
+      ["preview", "str", null],
+      ["expects", "dict[str, Any]", {}]
+    ]
+  },
+  "required_marker": "a null default means the field is required"
+}

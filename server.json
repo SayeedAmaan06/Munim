@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SayeedAmaan06/munim-mcp",
+  "title": "Munim",
+  "description": "Read-only accountant's checks on Tally books and GST files, with evidence for every figure.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/SayeedAmaan06/Munim",
+    "source": "github",
+    "id": "1479434322"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "munim-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--books-root",
+          "description": "A folder that holds the export folders Munim may read. Repeat for more.",
+          "format": "filepath",
+          "isRequired": true,
+          "isRepeated": true
+        },
+        {
+          "type": "named",
+          "name": "--privacy",
+          "description": "masked (the default) replaces PAN, GSTIN, party and company names with aliases and withholds narrations; full sends results as they are.",
+          "choices": ["masked", "full"],
+          "default": "masked"
+        },
+        {
+          "type": "named",
+          "name": "--masked-text",
+          "description": "In masked mode, withhold narrations (the default) or return them with known identifiers replaced, which is best effort.",
+          "choices": ["withhold", "scrub"],
+          "default": "withhold"
+        }
+      ]
+    }
+  ]
+}

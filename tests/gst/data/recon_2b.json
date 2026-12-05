@@ -1,0 +1,71 @@
+{
+  "chksum": "0000000000000000000000000000000000000000000000000000000000000000",
+  "data": {
+    "gstin": "29ZZACM0001A1ZD",
+    "rtnprd": "102025",
+    "version": "1.0",
+    "gendt": "14-11-2025",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "29ZZKPS0002B1Z3",
+          "trdnm": "Kaveri Packaging Supplies",
+          "inv": [
+            {"inum": "KPS/101", "typ": "R", "dt": "03-10-2025", "val": 10500, "txval": 10000, "igst": 0, "cgst": 250, "sgst": 250, "cess": 0},
+            {"inum": "KPS/118", "typ": "R", "dt": "17-10-2025", "val": 25200.80, "txval": 24000, "igst": 0, "cgst": 600.40, "sgst": 600.40, "cess": 0}
+          ]
+        },
+        {
+          "ctin": "29ZZHPT0003C1Z2",
+          "trdnm": "Hebbal Paper Traders",
+          "inv": [
+            {"inum": "HPT-2025-341", "typ": "R", "dt": "06-10-2025", "val": 16800, "txval": 15000, "igst": 0, "cgst": 900, "sgst": 900, "cess": 0},
+            {"inum": "HPT-2025-362", "typ": "R", "dt": "21-10-2025", "val": 8960, "txval": 8000, "igst": 0, "cgst": 480, "sgst": 480, "cess": 0}
+          ]
+        },
+        {
+          "ctin": "29ZZDOM0004D1ZC",
+          "trdnm": "Deccan Office Mart",
+          "inv": [
+            {"inum": "DOM/0457", "typ": "R", "dt": "09-10-2025", "val": 3584, "txval": 3200, "igst": 0, "cgst": 192, "sgst": 192, "cess": 0}
+          ]
+        },
+        {
+          "ctin": "29ZZTSS0005E1ZF",
+          "trdnm": "Tungabhadra Steel Stores",
+          "inv": [
+            {"inum": "TSS/25-26/212", "typ": "R", "dt": "13-10-2025", "val": 47040, "txval": 42000, "igst": 0, "cgst": 2520, "sgst": 2520, "cess": 0},
+            {"inum": "TSS/25-26/230", "typ": "R", "dt": "27-10-2025", "val": 20833.01, "txval": 18600, "igst": 0, "cgst": 1117.01, "sgst": 1116, "cess": 0}
+          ]
+        },
+        {
+          "ctin": "06ZZNLS0006F1Z4",
+          "trdnm": "Northline Logistics Supplies",
+          "inv": [
+            {"inum": "NLS/OCT/0093", "typ": "R", "dt": "15-10-2025", "val": 40320, "txval": 36000, "igst": 4320, "cgst": 0, "sgst": 0, "cess": 0}
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "29ZZHPT0003C1Z2",
+          "trdnm": "Hebbal Paper Traders",
+          "nt": [
+            {"ntnum": "HPT-CN-07", "typ": "C", "dt": "28-10-2025", "val": 1680, "txval": 1500, "igst": 0, "cgst": 90, "sgst": 90, "cess": 0}
+          ]
+        }
+      ]
+    },
+    "docRejdata": {
+      "b2b": [
+        {
+          "ctin": "29ZZMCP0007G1ZG",
+          "trdnm": "Malnad Cleaning Products",
+          "inv": [
+            {"inum": "MCP-1182", "typ": "R", "dt": "20-10-2025", "val": 6720, "txval": 6400, "igst": 0, "cgst": 160, "sgst": 160, "cess": 0}
+          ]
+        }
+      ]
+    }
+  }
+}

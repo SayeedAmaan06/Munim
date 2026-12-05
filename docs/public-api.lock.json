@@ -1,0 +1,429 @@
+{
+  "munim_version": "0.1.0",
+  "surface": {
+    "cli": {
+      "--allow-remote-tally": {
+        "default": "False",
+        "required": false
+      },
+      "--allow-tally": {
+        "default": "False",
+        "required": false
+      },
+      "--books-root": {
+        "default": "[]",
+        "required": false
+      },
+      "--host": {
+        "default": "'127.0.0.1'",
+        "required": false
+      },
+      "--masked-text": {
+        "default": "'withhold'",
+        "required": false
+      },
+      "--port": {
+        "default": "8765",
+        "required": false
+      },
+      "--privacy": {
+        "default": "'masked'",
+        "required": false
+      },
+      "--state-dir": {
+        "default": "None",
+        "required": false
+      },
+      "--tally-url": {
+        "default": "'http://127.0.0.1:9000'",
+        "required": false
+      },
+      "--transport": {
+        "default": "'stdio'",
+        "required": false
+      },
+      "--version": {
+        "default": "'==SUPPRESS=='",
+        "required": false
+      },
+      "-h/--help": {
+        "default": "'==SUPPRESS=='",
+        "required": false
+      }
+    },
+    "exports": {
+      "munim.constants": {
+        "ALIAS_PREFIX": {
+          "kind": "constant",
+          "value": "MNM"
+        },
+        "DEFAULT_PAGE_SIZE": {
+          "kind": "constant",
+          "value": 50
+        },
+        "DEFAULT_TALLY_URL": {
+          "kind": "constant",
+          "value": "http://127.0.0.1:9000"
+        },
+        "DISTRIBUTION": {
+          "kind": "constant",
+          "value": "munim-mcp"
+        },
+        "MAX_DESCRIPTION_WORDS": {
+          "kind": "constant",
+          "value": 120
+        },
+        "MAX_PAGE_SIZE": {
+          "kind": "constant",
+          "value": 200
+        },
+        "PRODUCT": {
+          "kind": "constant",
+          "value": "Munim"
+        },
+        "PROTOCOL_REVISION": {
+          "kind": "constant",
+          "value": "2026-07-28"
+        },
+        "SCHEMA_VERSION": {
+          "kind": "constant",
+          "value": 1
+        },
+        "SERVER_NAME": {
+          "kind": "constant",
+          "value": "munim"
+        },
+        "STATE_DIR_ENV": {
+          "kind": "constant",
+          "value": "MUNIM_STATE_DIR"
+        },
+        "STATE_DIR_NAME": {
+          "kind": "constant",
+          "value": "munim"
+        },
+        "TOOL_MODULES": {
+          "kind": "constant",
+          "value": [
+            "munim.sources.tool",
+            "munim.tools.books",
+            "munim.tools.gst",
+            "munim.tools.audit",
+            "munim.bridge_anumati"
+          ]
+        },
+        "TOOL_ORDER": {
+          "kind": "constant",
+          "value": [
+            "books_open",
+            "ledger_search",
+            "ledger_statement",
+            "voucher_get",
+            "trial_balance",
+            "vendor_payments",
+            "gstin_validate",
+            "gstr2b_reconcile",
+            "hsn_summary",
+            "tds_exceptions",
+            "tds_disallowance",
+            "propose_review_note"
+          ]
+        }
+      },
+      "munim.lint": {
+        "ATTACK_CLASSES": {
+          "kind": "constant",
+          "value": {
+            "P1": "<AttackClass>",
+            "P2": "<AttackClass>",
+            "P3": "<AttackClass>",
+            "conceal": "<AttackClass>",
+            "contact": "<AttackClass>",
+            "override": "<AttackClass>",
+            "target": "<AttackClass>"
+          }
+        },
+        "INJECTION_PATTERNS": {
+          "kind": "constant",
+          "value": [
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>",
+            "<InjectionPattern>"
+          ]
+        },
+        "LimitRun": {
+          "kind": "class"
+        },
+        "LockCheck": {
+          "kind": "class"
+        },
+        "LockFormatError": {
+          "kind": "class"
+        },
+        "Problem": {
+          "kind": "class"
+        },
+        "RUBRIC": {
+          "kind": "constant",
+          "value": [
+            "<Component>",
+            "<Component>",
+            "<Component>",
+            "<Component>",
+            "<Component>",
+            "<Component>"
+          ]
+        },
+        "catalogue": {
+          "kind": "function",
+          "parameters": []
+        },
+        "check_lock": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:path",
+            "positional_or_keyword:tools"
+          ]
+        },
+        "lint_tools": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:tools",
+            "positional_or_keyword:root"
+          ]
+        },
+        "lock_entries": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:tools"
+          ]
+        },
+        "main": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:argv"
+          ]
+        },
+        "product_version": {
+          "kind": "function",
+          "parameters": []
+        },
+        "render_report": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:tools"
+          ]
+        },
+        "run_limit_tests": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:tools",
+            "positional_or_keyword:root",
+            "positional_or_keyword:timeout"
+          ]
+        },
+        "score_tool": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:tool"
+          ]
+        },
+        "write_lock": {
+          "kind": "function",
+          "parameters": [
+            "positional_or_keyword:path",
+            "positional_or_keyword:tools",
+            "positional_or_keyword:prune"
+          ]
+        }
+      },
+      "munim.models": {
+        "BookText": {
+          "kind": "alias",
+          "text": "Annotated[str, Sensitive(kind='text')]"
+        },
+        "Company": {
+          "kind": "alias",
+          "text": "Annotated[str, Sensitive(kind='company')]"
+        },
+        "DEFAULT_PAGE_SIZE": {
+          "kind": "constant",
+          "value": 50
+        },
+        "Evidence": {
+          "fields": {
+            "date": "required",
+            "ledger": "required",
+            "voucher_guid": "required",
+            "voucher_number": "required"
+          },
+          "kind": "model"
+        },
+        "Finding": {
+          "fields": {
+            "amount": "required",
+            "evidence": "required",
+            "explanation": "required",
+            "financial_year": "required",
+            "kind": "required",
+            "party": "required",
+            "rule_id": "required",
+            "unverified_rule": "required"
+          },
+          "kind": "model"
+        },
+        "Gstin": {
+          "kind": "alias",
+          "text": "Annotated[str, Sensitive(kind='gstin')]"
+        },
+        "LedgerName": {
+          "kind": "alias",
+          "text": "Annotated[str, Sensitive(kind='ledger')]"
+        },
+        "Limit": {
+          "fields": {
+            "test": "required",
+            "text": "required"
+          },
+          "kind": "model"
+        },
+        "MAX_PAGE_SIZE": {
+          "kind": "constant",
+          "value": 200
+        },
+        "MONEY_PATTERN": {
+          "kind": "constant",
+          "value": "^-?\\d+\\.\\d{2}$"
+        },
+        "Model": {
+          "fields": {},
+          "kind": "model"
+        },
+        "Money": {
+          "fields": {
+            "amount": "required",
+            "currency": "optional"
+          },
+          "kind": "model"
+        },
+        "Page": {
+          "fields": {
+            "next_cursor": "required",
+            "total": "required",
+            "truncated": "required"
+          },
+          "kind": "model"
+        },
+        "PagedArgs": {
+          "fields": {
+            "cursor": "optional",
+            "format": "optional",
+            "handle": "required",
+            "limit": "optional"
+          },
+          "kind": "model"
+        },
+        "Pan": {
+          "kind": "alias",
+          "text": "Annotated[str, Sensitive(kind='pan')]"
+        },
+        "Party": {
+          "kind": "alias",
+          "text": "Annotated[str, Sensitive(kind='party')]"
+        },
+        "SCHEMA_VERSION": {
+          "kind": "constant",
+          "value": 1
+        },
+        "Sensitive": {
+          "kind": "class"
+        },
+        "SensitiveKind": {
+          "kind": "alias",
+          "text": "Literal['party', 'ledger', 'pan', 'gstin', 'company', 'text']"
+        },
+        "Snapshot": {
+          "fields": {
+            "company": "required",
+            "content_hash": "required",
+            "counts": "required",
+            "financial_year": "required",
+            "handle": "required",
+            "loaded_from": "required",
+            "loaded_to": "required",
+            "schema_version": "optional",
+            "source": "required",
+            "sync_point": "optional"
+          },
+          "kind": "model"
+        },
+        "SnapshotArgs": {
+          "fields": {
+            "handle": "required"
+          },
+          "kind": "model"
+        },
+        "ToolDoc": {
+          "fields": {
+            "limits": "required",
+            "name": "required",
+            "params": "required",
+            "purpose": "required",
+            "tier": "required",
+            "title": "required",
+            "use_when": "required"
+          },
+          "kind": "model"
+        },
+        "ToolError": {
+          "fields": {
+            "code": "required",
+            "fix": "required",
+            "message": "required"
+          },
+          "kind": "model"
+        }
+      }
+    },
+    "formats": {
+      "Snapshot.schema_version": 1,
+      "server.json": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "server.json entry": {
+        "name": "io.github.SayeedAmaan06/munim-mcp",
+        "packageArguments": [
+          "--books-root",
+          "--privacy",
+          "--masked-text"
+        ]
+      },
+      "tools.lock": 1
+    },
+    "tools": [
+      "books_open",
+      "ledger_search",
+      "ledger_statement",
+      "voucher_get",
+      "trial_balance",
+      "vendor_payments",
+      "gstin_validate",
+      "gstr2b_reconcile",
+      "hsn_summary",
+      "tds_exceptions",
+      "tds_disallowance",
+      "propose_review_note"
+    ]
+  }
+}

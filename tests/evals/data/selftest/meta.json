@@ -1,0 +1,30 @@
+{
+ "client": "scripted",
+ "model": "scripted",
+ "effort": null,
+ "arms": [
+  "no_tools",
+  "munim",
+  "munim_empty"
+ ],
+ "trials": 1,
+ "date": "2026-12-05T10:53:28+00:00",
+ "engine_available": false,
+ "limits": {
+  "max_turns": 10,
+  "max_output_tokens": 8000,
+  "max_tool_calls": 16,
+  "max_tool_result_chars": 24000,
+  "max_input_tokens_per_case": 250000,
+  "max_reply_chars_in_trace": 8000,
+  "api_max_retries": 2,
+  "api_timeout_s": 600.0
+ },
+ "seed": 0,
+ "config_hash": "d0fa4439e66ea06e3aeb5eed8e29d8c1a6c2c10a8a104a84af98d389166956f6",
+ "cases_hash": "0b5affb3a066680ac46dc7990ecf1fb211b28104e9d01757081959a5322ae9e9",
+ "prompt_hash": "c83d0e7cdb4370fee44469618a0bd5057776c62fb7a89d447d04e5e6f97973df",
+ "tools_lock_hash": "3e8c015b16bc890a084bcae8e716e4541e4b369038b483764a0351f511ec7c94",
+ "munim_version": "0.1.0",
+ "munim_commit": "286f99fbe05fa8fff9df0cd62b1fd8db4e0b2afa"
+}

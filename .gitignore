@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+.superpowers/
+.env
+.env.*
+# local state: snapshots hold client books and never belong in git
+.munim/
+evals/runs/
+.worktrees/
+.upstream/

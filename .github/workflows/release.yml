@@ -1,0 +1,291 @@
+name: release
+
+# A `v*` tag on a commit that is on main and passed `ci` builds munim-mcp, checks the files,
+# writes a bill of materials, attests build provenance, publishes to PyPI by trusted publishing
+# (no PyPI token exists anywhere) and attaches everything to a GitHub release.
+#
+# ONE-TIME SETUP BY THE OWNER, before the first tag:
+#
+# 1. PyPI trusted publisher. While the project does not exist yet, sign in to pypi.org, open
+#    Account settings > Publishing, and add a pending GitHub publisher (a pending publisher does
+#    not reserve the name; it is claimed by the first upload). The form's fields:
+#      PyPI project name:  munim-mcp
+#      Owner:              SayeedAmaan06
+#      Repository name:    Munim
+#      Workflow name:      release.yml
+#      Environment name:   pypi
+#    Source: https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/ and
+#    https://docs.pypi.org/trusted-publishers/adding-a-publisher/ (read 2026-12-01).
+#    The working name must be replaced first if the product is renamed (plan, "Decisions").
+#
+# 2. GitHub settings for this repository:
+#      - Environments > New environment "pypi", with required reviewers (you), and deployment
+#        limited to tags matching v*.
+#      - Rules > Rulesets: protect tags matching v* so only you can create them.
+#    No workflow file can check these settings; keep them set.
+#
+# 3. MCP Registry (after the PyPI upload, because the registry checks the PyPI package):
+#      - The README carries `<!-- mcp-name: io.github.SayeedAmaan06/munim-mcp -->`, which PyPI
+#        shows as the package description; that is the registry's ownership check for PyPI.
+#      - Install `mcp-publisher` from github.com/modelcontextprotocol/registry releases, then,
+#        from the tagged checkout:  mcp-publisher login github   (as SayeedAmaan06)
+#                                    mcp-publisher publish
+#      - The name's namespace must match the GitHub login exactly, including its case.
+#    Source: github.com/modelcontextprotocol/registry, docs/modelcontextprotocol-io/
+#    quickstart.mdx and package-types.mdx (main at e7178ca5, read 2026-12-01).
+on:
+  push:
+    tags: ["v*"]
+
+# Least privilege: read the code, nothing else. Jobs repeat it explicitly.
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # A fork that copies this workflow never builds or publishes under this name.
+    if: github.repository == 'SayeedAmaan06/Munim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # No OIDC here: this job runs the build backend and a third-party SBOM tool.
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      dist-digests: ${{ steps.build.outputs.dist-digests }}
+      sbom-digests: ${{ steps.digests.outputs.sbom-digests }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag points at a commit on main
+        run: |
+          set -euo pipefail
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error title=release::the tagged commit is not on main"
+            exit 1
+          fi
+      - name: The ci workflow passed on the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! count="$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f head_sha="$GITHUB_SHA" -f event=push -f branch=main -f status=success \
+            --jq '.total_count')"; then
+            echo "::error title=release::could not ask GitHub whether ci passed on this commit"
+            exit 1
+          fi
+          if ! [[ "$count" =~ ^[0-9]+$ ]] || [ "$count" -lt 1 ]; then
+            echo "::error title=release::no successful ci run on main for $GITHUB_SHA"
+            exit 1
+          fi
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - name: Tag, pyproject and server.json agree
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_REF_NAME" <<'PY'
+          import json
+          import sys
+          import tomllib
+
+          tag = sys.argv[1]
+          with open("pyproject.toml", "rb") as fh:
+              project = tomllib.load(fh)["project"]["version"]
+          with open("server.json", encoding="utf-8") as fh:
+              server = json.load(fh)
+          versions = {server["version"], *(p["version"] for p in server["packages"])}
+          if not tag.startswith("v") or tag[1:] != project or versions != {project}:
+              print(f"::error title=release::tag {tag!r}, pyproject {project!r} and server.json "
+                    f"{sorted(versions)} must agree (the tag is v + version)")
+              sys.exit(1)
+          print(f"Releasing munim-mcp {project}")
+          PY
+      - name: Build the sdist and the wheel
+        id: build
+        run: |
+          set -euo pipefail
+          uv build
+          # Hashed here, before any third-party step runs. Later jobs check every downloaded
+          # file against these digests before attesting, publishing or releasing.
+          delim="EOF_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+          {
+            echo "dist-digests<<$delim"
+            sha256sum dist/*.whl dist/*.tar.gz
+            echo "$delim"
+          } >> "$GITHUB_OUTPUT"
+          mkdir -p dist-sbom
+      - name: Check the files
+        env:
+          MUNIM_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # Metadata renders on PyPI (the registry's ownership marker lives in it).
+          uv tool run --isolated --from twine==7.0.0 twine check --strict dist/*.whl dist/*.tar.gz
+          # The wheel holds the package and py.typed, and no fixtures or tests.
+          python3 - <<'PY'
+          import glob
+          import sys
+          import zipfile
+
+          (wheel,) = glob.glob("dist/*.whl")
+          names = zipfile.ZipFile(wheel).namelist()
+          bad = [n for n in names if n.startswith(("fixtures/", "tests/", "evals/"))]
+          if "munim/py.typed" not in names or bad:
+              print(f"::error title=release::wheel check failed: py.typed missing or {bad}")
+              sys.exit(1)
+          meta = [n for n in names if n.endswith(".dist-info/METADATA")]
+          text = zipfile.ZipFile(wheel).read(meta[0]).decode("utf-8")
+          if "mcp-name: io.github.SayeedAmaan06/munim-mcp" not in text:
+              print("::error title=release::the MCP Registry ownership marker is not in the description")
+              sys.exit(1)
+          PY
+          # The command runs from the wheel alone, in a clean directory.
+          wheel="$(ls "$PWD"/dist/*.whl)"
+          cd "$RUNNER_TEMP"
+          shown="$(uv tool run --isolated --from "$wheel" munim-mcp --version)"
+          if [ "$shown" != "munim-mcp ${MUNIM_TAG#v}" ]; then
+            echo "::error title=release::munim-mcp --version printed '$shown'"
+            exit 1
+          fi
+      - name: Bill of materials (CycloneDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: dist-sbom/munim-mcp.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+          dependency-snapshot: false
+      - name: The SBOM step left dist/ alone; hash the bill of materials
+        id: digests
+        env:
+          MUNIM_DIST_DIGESTS: ${{ steps.build.outputs.dist-digests }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$MUNIM_DIST_DIGESTS" | sed '/^$/d' > "$RUNNER_TEMP/munim-dist.sums"
+          sha256sum --check --strict "$RUNNER_TEMP/munim-dist.sums"
+          delim="EOF_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+          {
+            echo "sbom-digests<<$delim"
+            sha256sum dist-sbom/*
+            echo "$delim"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: dist-sbom/
+          if-no-files-found: error
+          retention-days: 90
+
+  publish:
+    needs: build
+    if: github.repository == 'SayeedAmaan06/Munim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Required reviewers on this environment are the human approval before anything is public.
+    environment:
+      name: pypi
+      url: https://pypi.org/p/munim-mcp
+    permissions:
+      contents: read
+      # OIDC, for PyPI trusted publishing and for signing the attestations. Only this job has it.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom
+          path: dist-sbom/
+      - name: The files are exactly the ones the build job made
+        env:
+          MUNIM_DIGESTS: ${{ needs.build.outputs.dist-digests }}
+          MUNIM_SBOM_DIGESTS: ${{ needs.build.outputs.sbom-digests }}
+        run: |
+          set -euo pipefail
+          sums="$RUNNER_TEMP/munim-SHA256SUMS"
+          printf '%s\n' "$MUNIM_DIGESTS" "$MUNIM_SBOM_DIGESTS" | sed '/^$/d' > "$sums"
+          sha256sum --check --strict "$sums"
+          expected="$(wc -l < "$sums" | tr -d ' ')"
+          actual="$(find dist dist-sbom -type f | wc -l | tr -d ' ')"
+          if [ "$expected" -lt 1 ] || [ "$expected" != "$actual" ]; then
+            echo "::error title=release::$actual downloaded files, $expected in the build job's manifest"
+            exit 1
+          fi
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Attest the bill of materials
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
+        with:
+          subject-path: dist/*
+          sbom-path: dist-sbom/munim-mcp.cdx.json
+      - name: Publish to PyPI (trusted publishing, no token)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
+
+  github-release:
+    needs: [build, publish]
+    if: github.repository == 'SayeedAmaan06/Munim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom
+          path: dist-sbom/
+      - name: The files are exactly the ones the build job made
+        env:
+          MUNIM_DIGESTS: ${{ needs.build.outputs.dist-digests }}
+          MUNIM_SBOM_DIGESTS: ${{ needs.build.outputs.sbom-digests }}
+        run: |
+          set -euo pipefail
+          sums="$RUNNER_TEMP/munim-SHA256SUMS"
+          printf '%s\n' "$MUNIM_DIGESTS" "$MUNIM_SBOM_DIGESTS" | sed '/^$/d' > "$sums"
+          sha256sum --check --strict "$sums"
+          expected="$(wc -l < "$sums" | tr -d ' ')"
+          actual="$(find dist dist-sbom -type f | wc -l | tr -d ' ')"
+          if [ "$expected" -lt 1 ] || [ "$expected" != "$actual" ]; then
+            echo "::error title=release::$actual downloaded files, $expected in the build job's manifest"
+            exit 1
+          fi
+      - name: Create the GitHub release with the files and the bill of materials
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MUNIM_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$MUNIM_TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$MUNIM_TAG" dist/* dist-sbom/munim-mcp.cdx.json --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$MUNIM_TAG" dist/* dist-sbom/munim-mcp.cdx.json --repo "$GITHUB_REPOSITORY" \
+              --verify-tag --title "$MUNIM_TAG" --generate-notes --prerelease
+          fi

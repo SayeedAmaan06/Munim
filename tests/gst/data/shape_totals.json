@@ -1,0 +1,140 @@
+{
+  "chksum": "0000000000000000000000000000000000000000000000000000000000000000",
+  "data": {
+    "gstin": "29ZZACM0001A1ZD",
+    "rtnprd": "102025",
+    "version": "1.0",
+    "gendt": "14-11-2025",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "29ZZKPS0002B1Z3",
+          "trdnm": "Kaveri Packaging Supplies",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "KPS/101",
+              "typ": "R",
+              "dt": "03-10-2025",
+              "val": 15100,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 14000,
+              "igst": 0,
+              "cgst": 550,
+              "sgst": 550,
+              "cess": 0
+            }
+          ]
+        }
+      ],
+      "b2ba": [
+        {
+          "ctin": "29ZZHPT0003C1Z2",
+          "trdnm": "Hebbal Paper Traders",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "oinum": "HPT-2025-300",
+              "oidt": "29-09-2025",
+              "inum": "HPT-2025-300A",
+              "typ": "R",
+              "dt": "29-09-2025",
+              "val": 5600,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 5000,
+              "igst": 0,
+              "cgst": 300,
+              "sgst": 300,
+              "cess": 0
+            }
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "29ZZHPT0003C1Z2",
+          "trdnm": "Hebbal Paper Traders",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "nt": [
+            {
+              "ntnum": "HPT-CN-07",
+              "typ": "C",
+              "suptyp": "R",
+              "dt": "28-10-2025",
+              "val": 1680,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 1500,
+              "igst": 0,
+              "cgst": 90,
+              "sgst": 90,
+              "cess": 0
+            }
+          ]
+        }
+      ],
+      "cdnra": [
+        {
+          "ctin": "29ZZHPT0003C1Z2",
+          "trdnm": "Hebbal Paper Traders",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "nt": [
+            {
+              "onttyp": "C",
+              "ontnum": "HPT-CN-05",
+              "ontdt": "25-09-2025",
+              "ntnum": "HPT-CN-05A",
+              "typ": "D",
+              "suptyp": "R",
+              "dt": "25-09-2025",
+              "val": 525,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 500,
+              "igst": 0,
+              "cgst": 12.5,
+              "sgst": 12.5,
+              "cess": 0
+            }
+          ]
+        }
+      ]
+    },
+    "docRejdata": {
+      "b2b": [
+        {
+          "ctin": "06ZZNLS0006F1Z4",
+          "trdnm": "Northline Logistics Supplies",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "NLS/OCT/0099",
+              "typ": "R",
+              "dt": "16-10-2025",
+              "val": 1120,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 1000,
+              "igst": 120,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

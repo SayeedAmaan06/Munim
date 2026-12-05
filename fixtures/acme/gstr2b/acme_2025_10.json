@@ -1,0 +1,240 @@
+{
+  "chksum": "254fdd6139dc4f32d0266527981f078f56495bcb3a27f727fd3ede8b9ac1348e",
+  "data": {
+    "gstin": "29ZZACM0001A1ZD",
+    "rtnprd": "102025",
+    "version": "1.0",
+    "gendt": "14-11-2025",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "29ZZKPS0002B1Z3",
+          "trdnm": "Kaveri Packaging Supplies",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "KPS/101",
+              "typ": "R",
+              "dt": "03-10-2025",
+              "val": 10500,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 10000,
+              "igst": 0,
+              "cgst": 250,
+              "sgst": 250,
+              "cess": 0
+            },
+            {
+              "inum": "KPS/118",
+              "typ": "R",
+              "dt": "17-10-2025",
+              "val": 25200,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 24000,
+              "igst": 0,
+              "cgst": 600,
+              "sgst": 600,
+              "cess": 0
+            }
+          ]
+        },
+        {
+          "ctin": "29ZZHPT0003C1Z2",
+          "trdnm": "Hebbal Paper Traders",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "HPT-2025-341",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 16800,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 15000,
+              "igst": 0,
+              "cgst": 900,
+              "sgst": 900,
+              "cess": 0
+            },
+            {
+              "inum": "HPT-2025-362",
+              "typ": "R",
+              "dt": "21-10-2025",
+              "val": 9520,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 8500,
+              "igst": 0,
+              "cgst": 510,
+              "sgst": 510,
+              "cess": 0
+            }
+          ]
+        },
+        {
+          "ctin": "29ZZDOM0004D1ZC",
+          "trdnm": "Deccan Office Mart",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "DOM/0457",
+              "typ": "R",
+              "dt": "09-10-2025",
+              "val": 3584,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 3200,
+              "igst": 0,
+              "cgst": 192,
+              "sgst": 192,
+              "cess": 0
+            },
+            {
+              "inum": "DOM/0491",
+              "typ": "R",
+              "dt": "24-10-2025",
+              "val": 4987.5,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 4750,
+              "igst": 0,
+              "cgst": 118.75,
+              "sgst": 118.75,
+              "cess": 0
+            }
+          ]
+        },
+        {
+          "ctin": "29ZZTSS0005E1ZF",
+          "trdnm": "Tungabhadra Steel Stores",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "TSS/25-26/212",
+              "typ": "R",
+              "dt": "13-10-2025",
+              "val": 47040,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 42000,
+              "igst": 0,
+              "cgst": 2520,
+              "sgst": 2520,
+              "cess": 0
+            },
+            {
+              "inum": "TSS/25-26/230",
+              "typ": "R",
+              "dt": "27-10-2025",
+              "val": 20832,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 18600,
+              "igst": 0,
+              "cgst": 1116,
+              "sgst": 1116,
+              "cess": 0
+            }
+          ]
+        },
+        {
+          "ctin": "06ZZNLS0006F1Z4",
+          "trdnm": "Northline Logistics Supplies",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "NLS/OCT/0093",
+              "typ": "R",
+              "dt": "15-10-2025",
+              "val": 40320,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 36000,
+              "igst": 4320,
+              "cgst": 0,
+              "sgst": 0,
+              "cess": 0
+            }
+          ]
+        },
+        {
+          "ctin": "29ZZMCP0007G1ZG",
+          "trdnm": "Malnad Cleaning Products",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "MCP-1182",
+              "typ": "R",
+              "dt": "20-10-2025",
+              "val": 6720,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 6400,
+              "igst": 0,
+              "cgst": 160,
+              "sgst": 160,
+              "cess": 0
+            },
+            {
+              "inum": "MCP-1206",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 3248,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 2900,
+              "igst": 0,
+              "cgst": 174,
+              "sgst": 174,
+              "cess": 0
+            }
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "29ZZHPT0003C1Z2",
+          "trdnm": "Hebbal Paper Traders",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "nt": [
+            {
+              "ntnum": "HPT-CN-07",
+              "typ": "C",
+              "suptyp": "R",
+              "dt": "28-10-2025",
+              "val": 1680,
+              "pos": "29",
+              "rev": "N",
+              "itcavl": "Y",
+              "txval": 1500,
+              "igst": 0,
+              "cgst": 90,
+              "sgst": 90,
+              "cess": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
