@@ -61,7 +61,8 @@ snapshot, and twelve tools answer from that snapshot. It can never change the bo
   sentence that names the remedy. Any other exception is a bug.
 - No client data in logs or exception text. Use `logging.getLogger("munim.<module>")`; never
   `print` outside the CLI.
-- No network in tests: use `httpx.MockTransport`. No real taxpayer's data in any fixture.
+- No network in tests: use `httpx.MockTransport`. The one exception is `tests/packaging/`,
+  which installs the built wheel and so may fetch its dependencies from the package index. No real taxpayer's data in any fixture.
 - The dev machine is Windows and CI runs Windows, macOS and Linux. Open every file with
   `encoding="utf-8"`, write with `newline="\n"`, build paths with `pathlib`, and start child
   processes with `sys.executable` in tests. Never write files with PowerShell's `Set-Content`

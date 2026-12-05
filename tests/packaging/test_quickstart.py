@@ -23,7 +23,7 @@ from tests.packaging.helpers import ROOT, run, venv_bin
 pytestmark = pytest.mark.slow
 
 TEN_MINUTES = 600.0
-# Far under the plan's ten minutes: an offline install, one build and one question.
+# Far under the plan's ten minutes: one install, one build and one question.
 BUDGET_SECONDS = 300.0
 CLONE = "git clone https://github.com/SayeedAmaan06/Munim.git munim"
 EXPECTED = (

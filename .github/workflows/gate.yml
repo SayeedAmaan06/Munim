@@ -82,7 +82,7 @@ jobs:
     if: needs.secret-check.outputs.run-model == 'true'
     # Kasauti's reusable workflow, pinned by full commit SHA. Kasauti has no release tag yet;
     # this is main on 2026-12-01. Move the pin to a release commit once one exists.
-    uses: SayeedAmaan06/kasauti/.github/workflows/gate.yml@62657b292cfa34cd6dbd85319fe384eb947a4107 # main 2026-12-01
+    uses: SayeedAmaan06/kasauti/.github/workflows/gate.yml@6349f57e7e7bcf73b7b5b0dfbff2b1335a40c757 # main 2026-12-05
     permissions:
       contents: read
       pull-requests: write

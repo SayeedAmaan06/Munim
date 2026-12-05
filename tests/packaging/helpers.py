@@ -1,9 +1,10 @@
 """Helpers for the packaging tests: the repository root, versions, and offline uv commands.
 
-Every uv command runs with ``UV_OFFLINE=1``: the tests never touch the network. They read the
-packages uv already holds in its cache, which ``uv sync`` (runtime packages) and one ``uv build``
-(the build backend) fill. CI runs ``uv build`` before the tests for that reason. A cold cache
-fails loudly with uv's own message, never silently.
+These tests install the built wheel into a fresh environment, as a user would. That needs the
+wheel's dependencies, so uv may fetch them from the package index: this is the one place the
+test suite may use the network. uv takes them from its cache when it holds them. Set
+``MUNIM_TESTS_OFFLINE=1`` to forbid the network; a cold cache then fails loudly with uv's own
+message, never silently.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 TIMEOUT_SECONDS = 600
 SERVER_NAME = "io.github.SayeedAmaan06/munim-mcp"
+OFFLINE_ENV = "MUNIM_TESTS_OFFLINE"
 
 
 def project_version() -> str:
@@ -33,9 +35,14 @@ def wheel_name() -> str:
 
 
 def uv_env(extra: Mapping[str, str] | None = None) -> dict[str, str]:
-    """This process's environment without the test run's own virtual environment, and offline."""
+    """This process's environment without the test run's own virtual environment.
+
+    Offline only when ``MUNIM_TESTS_OFFLINE=1`` asks for it: a clean machine has no cached
+    package index, and an offline install there cannot resolve the wheel's dependencies.
+    """
     env = {k: v for k, v in os.environ.items() if k not in ("VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT")}
-    env["UV_OFFLINE"] = "1"
+    if os.environ.get(OFFLINE_ENV) == "1":
+        env["UV_OFFLINE"] = "1"
     env["UV_NO_PROGRESS"] = "1"
     env.update(extra or {})
     return env
@@ -58,7 +65,7 @@ def run(args: Sequence[str], cwd: Path, timeout: float = TIMEOUT_SECONDS) -> sub
         pytest.fail(
             f"{' '.join(args)} exited {result.returncode} in {cwd}\n"
             f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}\n"
-            "If uv says it is offline and a package is missing, run `uv build` once to fill its cache."
+            f"If uv says it is offline and a package is missing, unset {OFFLINE_ENV} or fill uv's cache."
         )
     return result
 

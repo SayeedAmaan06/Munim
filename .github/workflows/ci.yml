@@ -51,8 +51,8 @@ jobs:
         run: uv run python -m munim.lint --check-lock --check-report
       - name: Public surface matches the lock
         run: uv run python scripts/check_public_api.py --check
-      # The packaging tests build and install offline from uv's cache; this fills it with the
-      # build backend, and proves the sdist and the wheel build.
+      # Proves the sdist and the wheel build. The packaging tests then install the wheel into a
+      # fresh environment and may fetch its dependencies from the package index.
       - name: Build the sdist and the wheel
         run: uv build
       - name: Tests

@@ -349,7 +349,8 @@ uv run python scripts/check_public_api.py --check
 ```
 
 `pytest -m "not slow"` skips the slow tests, which build the package and follow the
-quickstart. Those build and install offline from uv's cache, so run `uv build` once first.
+quickstart. Those build the wheel and install it into a fresh environment, so they may fetch its
+dependencies from the package index; set `MUNIM_TESTS_OFFLINE=1` to forbid that.
 `python -m munim.lint` checks every tool description. See
 [CONTRIBUTING.md](https://github.com/SayeedAmaan06/Munim/blob/main/CONTRIBUTING.md) for the
 rules a change must follow.

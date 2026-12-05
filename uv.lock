@@ -696,7 +696,7 @@ wheels = [
 [[package]]
 name = "kasauti"
 version = "0.1.0"
-source = { git = "https://github.com/SayeedAmaan06/kasauti#62657b292cfa34cd6dbd85319fe384eb947a4107" }
+source = { git = "https://github.com/SayeedAmaan06/kasauti#6349f57e7e7bcf73b7b5b0dfbff2b1335a40c757" }
 dependencies = [
     { name = "httpx" },
     { name = "jsonschema" },
